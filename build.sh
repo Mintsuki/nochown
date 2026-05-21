@@ -2,15 +2,15 @@
 # Build nochown.so for one target arch inside an Alpine container that
 # already matches that arch (the CI workflow spins one up per arch via QEMU).
 #
-# Outputs /work/dist/nochown-${ARCH}.so. ARCH must be supplied by the caller;
-# uname -m is unreliable under Docker/QEMU (the kernel reports the host's
-# arch for linux/386, an ARMv7 CPU for linux/arm/v6, etc.).
+# Outputs /work/dist/nochown-linux-${ARCH}.so. ARCH must be supplied by the
+# caller; uname -m is unreliable under Docker/QEMU (the kernel reports the
+# host's arch for linux/386, an ARMv7 CPU for linux/arm/v6, etc.).
 
 set -eu
 
 : "${ARCH:?ARCH must be set}"
 OUT_DIR=/work/dist
-OUT="${OUT_DIR}/nochown-${ARCH}.so"
+OUT="${OUT_DIR}/nochown-linux-${ARCH}.so"
 
 apk add --no-cache --quiet build-base file
 

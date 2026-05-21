@@ -68,7 +68,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: nochown-${{ matrix.arch }}
-          path: dist/nochown-${{ matrix.arch }}.so
+          path: dist/nochown-linux-${{ matrix.arch }}.so
           if-no-files-found: error
 
   release:
@@ -84,7 +84,7 @@ jobs:
       - name: Download all nochown artifacts
         uses: actions/download-artifact@v8
         with:
-          path: artifacts
+          path: dist
           pattern: nochown-*
           merge-multiple: true
 
@@ -96,13 +96,8 @@ jobs:
       - name: Create new release
         uses: softprops/action-gh-release@v3
         with:
-          name: Release ${{ needs.prepare.outputs.tag_date }}
+          name: ${{ needs.prepare.outputs.tag_date }}
           tag_name: ${{ needs.prepare.outputs.tag_date }}
-          body: |
-            LD_PRELOAD-able shared object that no-ops every `chown` variant
-            (`chown`, `fchown`, `lchown`, `fchownat`). Built with `-nostdlib`,
-            so the resulting `.so` has no library dependencies and works
-            regardless of the libc used by the host being LD_PRELOAD'd into.
-          files: artifacts/*.so
+          files: dist/*.so
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

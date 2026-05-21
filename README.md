@@ -22,14 +22,14 @@ timestamp-tagged GitHub Release containing one shared object per
 supported arch:
 
 ```
-nochown-x86_64.so
-nochown-aarch64.so
-nochown-armv7l.so
-nochown-armv6l.so
-nochown-i686.so
-nochown-ppc64le.so
-nochown-riscv64.so
-nochown-s390x.so
+nochown-linux-x86_64.so
+nochown-linux-aarch64.so
+nochown-linux-armv7l.so
+nochown-linux-armv6l.so
+nochown-linux-i686.so
+nochown-linux-ppc64le.so
+nochown-linux-riscv64.so
+nochown-linux-s390x.so
 ```
 
 Arch naming follows `uname -m` on a system natively running that arch,
@@ -41,9 +41,9 @@ so consumers can pick the right file with no translation. (`armel` and
 `.github/workflows/build.yml` runs a fan-out matrix of one job per arch.
 Each job spins up an `alpine:latest` container for the target platform
 under QEMU emulation, runs `build.sh` inside it to produce
-`nochown-${ARCH}.so`, and uploads it as a workflow artifact. A final
-`release` job downloads every artifact and publishes them all to one
-GitHub Release tagged with the UTC timestamp of the run.
+`nochown-linux-${ARCH}.so`, and uploads it as a workflow artifact. A
+final `release` job downloads every artifact and publishes them all to
+one GitHub Release tagged with the UTC timestamp of the run.
 
 ## Reproducing locally
 
